@@ -1,0 +1,72 @@
+@import "tailwindcss";
+
+:root {
+  --void: #03050c;
+  --neon-cyan: #22d3ee;
+  --neon-fuchsia: #e879f9;
+  --neon-lime: #a3e635;
+}
+
+@theme inline {
+  --font-sans: var(--font-display);
+  --font-mono: var(--font-mono-game);
+}
+
+body {
+  font-family: var(--font-mono-game), ui-monospace, monospace;
+}
+
+@keyframes holo-scan {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(100%);
+  }
+}
+
+@keyframes neon-pulse {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.scanlines::after {
+  content: '';
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0, 255, 255, 0.03) 2px,
+    rgba(0, 255, 255, 0.03) 4px
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scanlines::after {
+    display: none;
+  }
+}
+
+.holo-beam {
+  animation: holo-scan 7s linear infinite;
+}
+
+.neon-flicker {
+  animation: neon-pulse 2.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .holo-beam,
+  .neon-flicker {
+    animation: none;
+  }
+}
