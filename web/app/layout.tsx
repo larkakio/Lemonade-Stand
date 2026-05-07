@@ -21,7 +21,8 @@ export const metadata: Metadata = {
   description:
     'Cyberpunk lemonade stand sim on Base — swipe to serve, stack profit, daily chain check-in.',
   metadataBase: new URL(
-    process.env.NEXT_PUBLIC_SITE_URL?.trim() || 'http://localhost:3000',
+    process.env.NEXT_PUBLIC_SITE_URL?.trim() ||
+      'https://lemonade-stand-psi.vercel.app',
   ),
   icons: {
     icon: [{ url: '/app-icon.jpg', type: 'image/jpeg' }],
